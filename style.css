@@ -1,0 +1,70 @@
+.lw-studio {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(300px,29%,340px);
+  align-items:start;
+  gap:clamp(18px,2.25vw,32px)
+}
+.lw-studio figure {margin:0; min-width:0}
+#lw-print {
+  display:block; width:100%; height:auto; aspect-ratio:3/2;
+  border-radius:15px; border:1px solid var(--line); background:#020817
+}
+#lw-caption {
+  display:flex; justify-content:space-between; flex-wrap:wrap;
+  gap:6px 14px; padding:14px 2px 0; color:var(--muted);
+  font:12px/1.45 var(--mono)
+}
+#lw-source {color:var(--gold)}
+.lw-tools {
+  display:grid; gap:17px; padding:clamp(18px,2.1vw,26px);
+  background:var(--panel); border-radius:15px; border:1px solid var(--line)
+}
+.lw-heading {display:flex; justify-content:space-between; align-items:center}
+.lw-heading h2 {font-size:21px; margin:0; letter-spacing:-.025em; font-weight:600}
+.lw-tools label,.lw-tools legend {
+  font-size:14px; color:var(--muted); letter-spacing:.01em;
+  padding:0; font-weight:500
+}
+.lw-tools fieldset {border:0; margin:0; min-width:0; padding:0}
+#lw-reset {
+  margin:0; padding:5px 0; min-height:32px; min-width:44px;
+  color:var(--blue); background:none; border:none; font-size:14px
+}
+#lw-reset:hover {text-decoration:underline}
+.lw-tools .lw-look {
+  display:flex; width:100%; align-items:center; justify-content:flex-start; gap:12px;
+  border-radius:8px; min-height:43px; font-size:14px; margin-top:7px; padding:8px 12px;
+  background:#0a1320; color:var(--ink); border:1px solid var(--line); font-weight:500
+}
+.lw-tools .lw-look:hover {border-color:var(--muted)}
+.lw-tools .lw-look[aria-pressed=true] {border-color:var(--blue); background:#0f2840}
+.lw-look svg {width:15px; height:15px; margin-left:auto; color:var(--blue); visibility:hidden}
+.lw-look[aria-pressed=true] svg {visibility:visible}
+.lw-swatches {display:flex; padding-left:3px}
+.lw-swatches i {width:15px; height:15px; border-radius:50%; margin-left:-4px; box-shadow:0 0 0 1px var(--panel)}
+.lw-timing {display:grid; grid-template-columns:auto auto; align-items:center; gap:4px}
+#lw-tick {justify-self:end; font:13px var(--mono); color:var(--ink)}
+#lw-time {width:100%; grid-column:1/-1; margin:0; accent-color:var(--blue); height:25px; padding:0}
+.lw-seeding {display:grid; grid-template-columns:1fr 35% auto; align-items:center; gap:7px}
+#lw-seed,#lw-next {padding:8px; font-size:14px; min-width:0; width:100%; height:41px; min-height:41px}
+#lw-seed {font-family:var(--mono)}
+#lw-seed[aria-invalid=true] {border-color:var(--gold)}
+#lw-status {color:var(--gold); font-size:13px; margin:0}
+#lw-status:empty {display:none}
+#lw-save {display:flex; gap:9px; align-items:center; justify-content:center; width:100%; min-height:47px}
+.lw-size {font:12px/1.25 var(--mono); color:var(--muted); text-align:center; margin-top:-7px}
+.lw-explain {font-size:15px; color:var(--muted); line-height:1.6; max-width:82ch; margin:22px 0 0}
+.lw-explain a {color:var(--blue); text-decoration:underline; text-underline-offset:3px}
+@media (max-width:920px) {
+  .lw-studio {grid-template-columns:1fr}
+  .lw-tools {grid-template-columns:1fr 1fr; gap:12px 18px}
+  .lw-heading {grid-column:1/-1}
+  .lw-tools fieldset {grid-row:2/7}
+  .lw-explain {margin:18px 0}
+}
+@media (max-width:650px) {
+  .lw-tools {grid-template-columns:1fr}
+  .lw-tools fieldset {grid-row:auto}
+  .lw-seeding {grid-template-columns:1fr minmax(88px,34%) auto}
+  #lw-caption {font-size:11px}
+}
