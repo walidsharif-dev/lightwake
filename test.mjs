@@ -64,3 +64,16 @@ test('all print directions draw finite paths at export resolution',()=>{
     strokes=points=0
   }
 })
+
+test('Unequal tracks stop independently, without inventing waits after arrival', () => {
+  const {data, duration} = readTrace('#v1=04RWR.01R.g7')
+  assert.equal(duration, 3)
+  for (const mode of ['tide', 'orbit', 'ridge']) {
+    const scene = compose(data, mode, 207, duration)
+    assert.equal(scene.steps, 3)
+    assert.equal(scene.waits, 1)
+    assert.equal(scene.shared, 1)
+    assert.deepEqual(scene.nodes.map(track => track.length), [4, 2, 1])
+    assert.deepEqual(scene.nodes[0].map(node => node.weight), [1, 2, 2, 1])
+  }
+})
