@@ -1,11 +1,10 @@
-# Lightwake
+# Lightwake · Generative art from robot routes
 
-What would a night of robot movement look like as art?
+Take the same three paths through Tidal silk, Lunar drift and Copper soundings. The projection changes while the underlying run stays at 54 moves.
 
-**[Try Lightwake](https://walidsharif-dev.github.io/lightwake/)** · [Night Shift portfolio](https://walidsharif-dev.github.io/night-shift/) · [Walid Sharif](https://github.com/walidsharif-dev)
+**[Try Lightwake](https://walidsharif-dev.github.io/lightwake/)** · [Watch the 36-second film](https://walidsharif-dev.github.io/lightwake/watch.html) · [Transcript](media/TRANSCRIPT.md) · [Release notes](RELEASE.md)
 
-[![Lightwake running in a desktop browser](preview.jpg)](https://walidsharif-dev.github.io/lightwake/)
-
+[![Three threads of blue, gold and turquoise light sweeping across a dark field](media/cover.jpg)](https://walidsharif-dev.github.io/lightwake/)
 
 ## How the print works
 
@@ -31,19 +30,27 @@ Use **Download PNG** to export a 3,600 × 2,400 image with the current controls.
 
 Compare two identical print seeds with and without a lane closure. Record where the extra visits occur and whether a viewer can locate those changes in each projection.
 
+The seeded generator uses the [Mulberry32 algorithm described by Tommy Ettinger](https://gist.github.com/tommyettinger/46a874533244883189143505d203312c).
+
 ## Run and verify
 
-Use Node.js 24. There are no package downloads, API keys or runtime dependencies. Run these commands from this repository.
+Use Node.js 24. The build needs no package downloads, hosted model or API key.
 
 ```sh
 node --test test.mjs verify-types.mjs
 node build.mjs
 ```
 
-Open `dist/index.html` directly for this experiment. To follow links between projects, serve sibling folders under their repository names or use the published sites. The preview in the release bundle includes all six pages in one file.
+[The model](engine.mjs) calculates the result. [The interface](app.mjs) reads inputs and draws the view. [The build](build.mjs) combines both with the styles and shell into `dist/index.html`. Open that file directly for a single experiment. For the full journey, serve sibling project folders under their repository names. [Setup and feedback](CONTRIBUTING.md) explains how.
 
-The build checks syntax, runtime data types and model behaviour before producing a self-contained HTML page. The Pages workflow tests pull requests. It publishes successful builds from main when Pages uses GitHub Actions. The standalone browser entry point is `app.mjs`, and `engine.mjs` contains the calculation model.
+[Full screenshot](preview.jpg) · [Animated excerpt](media/preview.webp) · [Download MP4](media/demo.mp4) · [English captions](media/demo.vtt)
+
+## What comes next
+
+Send an open and a closed shift from Detour. Hold the seed at 207 and record moves and revisited cells for both. Describe what the print conceals.
+
+[Roadmap](ROADMAP.md) · [Issues](https://github.com/walidsharif-dev/lightwake/issues) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
 
 ## Credits
 
-Part of Walid Sharif’s Night Shift, developed with AI assistance from OpenAI Codex. The fictional data, graphics and interface were created for this project. The GitHub mark identifies the profile link and belongs to GitHub. No third-party runtime libraries, tracking scripts or hosted fonts are included.
+This fictional experiment is part of [Night Shift](https://walidsharif-dev.github.io/night-shift/), a portfolio by [Walid Sharif](https://walidsharif.com/) in Perth, Western Australia. The project uses simulated data and was developed with assistance from OpenAI Codex. The GitHub mark identifies the profile link and belongs to GitHub. The recording shows the local application with simulated inputs. The code and artwork have no general reuse licence.
