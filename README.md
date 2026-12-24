@@ -32,6 +32,20 @@ Compare two identical print seeds with and without a lane closure. Record where 
 
 The seeded generator uses the [Mulberry32 algorithm described by Tommy Ettinger](https://gist.github.com/tommyettinger/46a874533244883189143505d203312c).
 
+## What does a brighter print mean?
+
+In [Detour](https://walidsharif-dev.github.io/detour/), start with Bay 04. Send three shifts to Lightwake. Keep Tidal silk, seed 207 and the full duration of each run.
+
+| Lane change | Moves | Cells visited more than once |
+| --- | ---: | ---: |
+| Open | 48 | 0 |
+| Close (6, 4) | 54 | 5 |
+| Also close (6, 1) | 72 | 12 |
+
+The last shift includes one wait. The artwork records a second visit even when a robot stays still. To distinguish a wait from two different vehicles passing through one cell, replay the shift in Detour.
+
+[Innovation Laboratory](https://walidsharif.com/lab/)
+
 ## Run and verify
 
 Use Node.js 24. The build needs no package downloads, hosted model or API key.
